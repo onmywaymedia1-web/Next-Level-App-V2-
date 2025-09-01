@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Next Level Ultra — Weekly Missions</title>
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <!-- PWA icons (you will supply these in /icons) -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="icon" href="/icons/icon-192.png" />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "media",
+        theme: {
+          extend: {
+            colors: {
+              bg: "#0a0a0a",
+              card: "#111113",
+              ink: "#e5e7eb",
+              sub: "#9ca3af",
+              accent: "#10b981",
+              danger: "#ef4444",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- React 18 UMD from unpkg -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+    <!-- Babel Standalone to compile JSX in-browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      html, body { height: 100%; }
+      body { background: #0a0a0a; color: #e5e7eb; }
+      /* Half-fill dot helper */
+      .half-fill {
+        background: linear-gradient(to right, rgb(16 185 129) 50%, transparent 50%);
+      }
+      .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 9999px; }
+    </style>
+  </head>
+
+  <body class="h-full antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
+    <div id="root" class="min-h-full"></div>
+
+    <noscript>
+      <div class="p-6 text-center text-red-400 bg-black">
+        This app requires JavaScript enabled.
+      </div>
+    </noscript>
+
+    <!-- Our app (compiled by Babel in browser) -->
+    <script type="text/babel" data-presets="react" src="/app.jsx"></script>
+
+    <!-- Register service worker -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .catch((err) => console.warn("SW registration failed", err));
+        });
+      }
+    </script>
+  </body>
+</html>
